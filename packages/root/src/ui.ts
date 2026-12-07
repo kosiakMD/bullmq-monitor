@@ -76,7 +76,9 @@ export class UI {
   public render(basePath?: string): string {
     const base = UI.normalizeBase(basePath);
     const asset = (file: string) =>
-      `${base}/${UI_ASSETS_PATH}/${file}?v=${this.fingerprint(file)}`;
+      escapeHtml(
+        `${base}/${UI_ASSETS_PATH}/${file}?v=${this.fingerprint(file)}`
+      );
     return `<!DOCTYPE html>
 <html lang="en">
   <head>

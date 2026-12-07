@@ -14,6 +14,7 @@ import {
   hasParsedBody,
   rawRequest,
   requestHeaders,
+  requestBase,
   requestPath,
   requestSearch,
   sendAsset,
@@ -41,7 +42,7 @@ export function createMonitorController(path: string): Type<any> {
     @Get()
     async dashboard(@Req() req: any, @Res() res: any) {
       if (await this.denied(req, res)) return;
-      sendHtml(res, this.monitor.renderDashboard(`/${normalized}`));
+      sendHtml(res, this.monitor.renderDashboard(requestBase(req)));
     }
 
     @Get('ui/:file')

@@ -101,6 +101,8 @@ export class AppModule {}
 
 `forRoot` is available too when the queues are built inline. The module registers
 three routes under `path`: the dashboard, its static assets and the GraphQL endpoint.
+`path` is relative to `app.setGlobalPrefix(...)`: with the prefix `api` the dashboard
+is served at `/api/admin/queues` and links its assets and GraphQL endpoint there too.
 
 ### CLI
 

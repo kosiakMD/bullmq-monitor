@@ -26,8 +26,13 @@ export class BullMonitorNestService extends BullMonitor {
     this._started = true;
   }
 
+  /**
+   * @param basePath where the request reached the dashboard, global prefix
+   * included. An explicit `baseUrl` (e.g. behind a proxy that strips a prefix)
+   * takes precedence.
+   */
   public renderDashboard(basePath: string): string {
-    return this.renderUi(basePath);
+    return this.renderUi(this.baseUrl || basePath);
   }
   public asset(fileName: string): UiAsset | undefined {
     return this.getUiAsset(fileName);

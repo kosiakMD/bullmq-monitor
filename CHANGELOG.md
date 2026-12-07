@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- **NestJS: dashboard under a global prefix.** With `app.setGlobalPrefix('api')`
+  the page was served at `/api/admin/queues` but linked its assets and GraphQL
+  endpoint as `/admin/queues/...`, which 404. The links now follow the path the
+  request arrived on, so prefixes and versioned routes work with no extra
+  config. An explicit `baseUrl` is now honoured by the Nest module and wins
+  over the detected path, for proxies that rewrite it.
+
 ## 6.1.0
 
 ### Features

@@ -20,11 +20,7 @@ const DEFAULT_PATH = '/admin/queues';
 const createService = async (
   options: BullMonitorModuleOptions
 ): Promise<BullMonitorNestService> => {
-  const path = options.path ?? DEFAULT_PATH;
-  const monitor = new BullMonitorNestService({
-    ...options,
-    baseUrl: options.baseUrl ?? path,
-  });
+  const monitor = new BullMonitorNestService(options);
   await monitor.init();
   return monitor;
 };

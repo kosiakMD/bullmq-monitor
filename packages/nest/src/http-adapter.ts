@@ -73,6 +73,14 @@ export function requestPath(req: any): string {
   return requestUrl(req).split('?')[0];
 }
 
+/**
+ * Where the dashboard is actually mounted, taken from the request so a global
+ * prefix (`app.setGlobalPrefix`) or a versioned route is part of it.
+ */
+export function requestBase(req: any): string {
+  return requestPath(req).replace(/\/+$/, '');
+}
+
 /** sends a raw response produced by the auth guard */
 export function sendRaw(res: any, result: HttpGraphQLResponse): void {
   sendGraphQL(res, result);
