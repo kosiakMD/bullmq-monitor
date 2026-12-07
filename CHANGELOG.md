@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 6.1.1
 
 ### Fixes
 
@@ -10,6 +10,15 @@
   request arrived on, so prefixes and versioned routes work with no extra
   config. An explicit `baseUrl` is now honoured by the Nest module and wins
   over the detected path, for proxies that rewrite it.
+
+### Security and dependencies
+
+- Dependencies refreshed. `graphql-scalars` moved to 2.x, which fixes
+  GHSA-x8rm-f576-gq67; the dashboard only uses its `JSON` scalar.
+- **One advisory needs a line in your app.** `@apollo/server` 5.5.4 caps
+  `@graphql-tools/utils` below the release that fixes GHSA-c4qx-w738-7hr3, and a
+  library cannot override that for you. Add
+  `"overrides": { "@graphql-tools/utils": "^12.1.0" }` to your `package.json`.
 
 ## 6.1.0
 

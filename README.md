@@ -54,6 +54,14 @@ Queue libraries and the runtime:
 `bull`, `bullmq` and `ioredis` are optional peer dependencies, so an app that
 uses BullMQ alone never needs `bull` installed.
 
+`npm audit` may report GHSA-c4qx-w738-7hr3 in `@graphql-tools/utils`:
+`@apollo/server` caps that package below the patched release, and only your own
+`package.json` can override it:
+
+```json
+"overrides": { "@graphql-tools/utils": "^12.1.0" }
+```
+
 ## Quick start
 
 ### Express
