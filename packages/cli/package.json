@@ -1,6 +1,6 @@
 {
   "name": "bullmq-monitor-cli",
-  "version": "6.1.0",
+  "version": "6.1.1",
   "description": "CLI for BullMQ Monitor - run a queue dashboard without writing any code",
   "keywords": [
     "bullmq",
@@ -39,10 +39,10 @@
     "dev": "tsc -p tsconfig.json --watch"
   },
   "dependencies": {
-    "bullmq-monitor-express": "^6.1.0",
-    "bullmq-monitor": "^6.1.0",
     "bull": "^4.16.0",
     "bullmq": "^5.0.0 || ^6.0.0",
+    "bullmq-monitor": "^6.1.1",
+    "bullmq-monitor-express": "^6.1.1",
     "commander": "^12.1.0",
     "express": "^5.1.0",
     "ioredis": "^5.4.1"
