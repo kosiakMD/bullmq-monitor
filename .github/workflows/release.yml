@@ -40,7 +40,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          registry-url: https://registry.npmjs.org
 
       - name: Install
         run: npm ci
@@ -64,12 +63,25 @@ jobs:
       - name: Pack
         run: npx lerna exec --no-private -- npm pack --dry-run
 
+      # Trusted publishing: npm trades the job's OIDC token for a short-lived
+      # publish credential, so there is no NPM_TOKEN to expire. Each package
+      # lists this repo and release.yml as its trusted publisher on npmjs.com.
+      # Needs npm 11.5.1 or newer; provenance is attached automatically.
       - name: Publish to npm
         if: ${{ github.event_name == 'push' || inputs.dry_run == false }}
-        run: npx lerna publish from-package --yes --no-private
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'true'
+        run: |
+          npm install -g npm@^11.5.1
+          # adapters depend on root, so ui and root go first; versions already
+          # on the registry are skipped, so a failed run can simply be re-run
+          for dir in ui root express nest koa fastify hapi cli; do
+            name=$(node -p "require('./packages/$dir/package.json').name")
+            version=$(node -p "require('./packages/$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published, skipping"
+              continue
+            fi
+            (cd "packages/$dir" && npm publish --access public)
+          done
 
       - name: Create the GitHub release
         if: startsWith(github.ref, 'refs/tags/')

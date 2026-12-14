@@ -442,9 +442,11 @@ A token is written to a temporary npmrc that is deleted afterwards, and any
 version already on the registry is skipped, so a partial run can simply be
 repeated.
 
-CI can do the same: push a tag and `.github/workflows/release.yml` rebuilds,
-runs the tests and the smoke suite, then publishes with provenance. It needs the
-same token as an `NPM_TOKEN` repository secret.
+CI can do the same without any token: push a tag and
+`.github/workflows/release.yml` rebuilds, runs the tests and the smoke suite,
+then publishes with provenance through npm trusted publishing. Every package
+needs this repository and `release.yml` set as its trusted publisher once, under
+Settings on its npmjs.com page.
 
 ## License
 
