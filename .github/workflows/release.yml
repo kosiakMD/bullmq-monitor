@@ -71,6 +71,7 @@ jobs:
         if: ${{ github.event_name == 'push' || inputs.dry_run == false }}
         run: |
           npm install -g npm@^11.5.1
+          npm --version
           # adapters depend on root, so ui and root go first; versions already
           # on the registry are skipped, so a failed run can simply be re-run
           for dir in ui root express nest koa fastify hapi cli; do
@@ -80,7 +81,8 @@ jobs:
               echo "$name@$version is already published, skipping"
               continue
             fi
-            (cd "packages/$dir" && npm publish --access public)
+            # verbose: npm only says why the OIDC exchange failed at this level
+            (cd "packages/$dir" && npm publish --access public --loglevel verbose)
           done
 
       - name: Create the GitHub release
